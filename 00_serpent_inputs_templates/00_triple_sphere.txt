@@ -1,0 +1,225 @@
+set title "spheres_r1_{rayon_1}_r2_{rayon_2}_r3_{rayon_3} cm"
+
+% -----------------------------------------------------------------------------
+% Materials definition
+
+% mat NAME DENS [ tmp TEMP ]
+%               [ tft TMIN TMAX ]
+%               [ rgb R G B ]
+%               [ vol VOL ]
+%               [ burn NR ]
+%               [ fix ID TEMP ]
+% -----------------------------------------------------------------------------
+
+% Sodium liquide (densité ~0.82 g/cm3 à 400-500°C)
+mat Na_mat -0.82
+    11023.09c 1.0
+
+% Acier ODS pour les gaines (densité ~7.9 g/cm3)
+mat ODS_mat -7.9
+    26000.09c 0.85
+    24000.09c 0.15
+
+% Acier EM10 pour les structures (densité ~7.9 g/cm3)
+mat EM10_mat -7.9
+    26000.09c 0.90
+    24000.09c 0.10
+    
+% Réflecteur axial
+mix axial_ref_mat
+    Na_mat   0.2774
+    ODS_mat  0.1185
+    EM10_mat 0.5150
+
+% Gas plenum (proportions identiques pour upper et lower)
+mix plenum_mat
+    Na_mat   0.2774
+    ODS_mat  0.1185
+    EM10_mat 0.0814
+
+% Mélange pour le cœur interne homogénéisé
+mix inner_core_mat
+    inner_fuel_mat  0.4563
+    Na_mat          0.2774
+    ODS_mat         0.1185
+    EM10_mat        0.0814
+
+% Mélange pour le cœur externe homogénéisé
+mix outer_core_mat
+    outer_fuel_mat  0.4563
+    Na_mat          0.2774
+    ODS_mat         0.1185
+    EM10_mat        0.0814
+
+% Material definition for Inner Core (Oxide core, using middle layer 60.33cm)
+mat inner_fuel_mat 6.75145e-02 rgb 255 255 0
+    8016.09c   6.34308e-01 % O
+    92234.09c  2.45207e-05 % 234U
+    92235.09c  4.31566e-04 % 235U
+    92236.09c  7.06204e-05 % 236U
+    92238.09c  2.71379e-01 % 238U
+    93237.09c  8.17898e-05 % 237Np
+    93239.09c  7.17046e-05 % 239Np
+    94238.09c  1.28849e-03 % 238Pu
+    94239.09c  2.79125e-02 % 239Pu
+    94240.09c  1.49716e-02 % 240Pu
+    94241.09c  3.03253e-03 % 241Pu
+    94242.09c  4.70447e-03 % 242Pu
+    95241.09c  5.39425e-04 % 241Am
+    95242.09c  2.26870e-07 % 242gAm
+    95342.09c  2.05185e-05 % 242mAm
+    95243.09c  4.36958e-04 % 243Am
+    96242.09c  4.01188e-05 % 242Cm
+    96243.09c  2.19627e-06 % 243Cm
+    96244.09c  7.64280e-05 % 244Cm
+    96245.09c  4.42512e-06 % 245Cm
+    96246.09c  1.40983e-07 % 246Cm
+    42000.09c  4.06031e-02 % Mo
+
+% Material definition for Outer Core (Oxide core, using middle layer 60.33cm)
+mat outer_fuel_mat 6.76348e-02 rgb 255 150 0
+    8016.09c  6.33180e-01 % O
+    92234.09c  2.87027e-05 % 234U
+    92235.09c  4.36285e-04 % 235U
+    92236.09c  6.48128e-05 % 236U
+    92238.09c  2.64746e-01 % 238U
+    93237.09c  8.33329e-05 % 237Np
+    93239.09c  5.88824e-05 % 239Np
+    94238.09c  1.51860e-03 % 238Pu
+    94239.09c  2.95410e-02 % 239Pu
+    94240.09c  1.70667e-02 % 240Pu
+    94241.09c  3.51742e-03 % 241Pu
+    94242.09c  5.47455e-03 % 242Pu
+    95241.09c  6.43574e-04 % 241Am
+    95242.09c  2.24574e-07 % 242gAm
+    95342.09c  2.21380e-05 % 242mAm
+    95243.09c  4.68694e-04 % 243Am
+    96242.09c  4.04304e-05 % 242Cm
+    96243.09c  2.16708e-06 % 243Cm
+    96244.09c  7.70358e-05 % 244Cm
+    96245.09c  4.30208e-06 % 245Cm
+    96246.09c  1.34787e-07 % 246Cm
+    42000.09c  4.30252e-02 % Mo
+
+% EXEMPLE de structure pour le Réflecteur Radial (valeurs FICTIVES à remplacer)
+mat reflector_mat 8.5e-02 rgb 20 50 220
+    11023.09c  0.15000  % Sodium (Na-23)
+    26000.09c  0.70000  % Fer (Fe)
+    24000.09c  0.12000  % Chrome (Cr)
+    28000.09c  0.01000  % Nickel (Ni)
+    42000.09c  0.01500  % Molybdène (Mo)
+    25055.09c  0.00500  % Manganèse (Mn-55)
+
+% -----------------------------------------------------------------------------
+% Surface definition
+% surf NAME TYPE [ PARAM1 PARAM2 ... ]
+% -----------------------------------------------------------------------------
+
+% --- SURFACES ---
+
+% 3 sphères concentriques
+surf 100 sph  0 0 0 {rayon_1}
+surf 200 sph  0 0 0 {rayon_2} 
+surf 300 sph  0 0 0 {rayon_3}
+
+
+% --- CELLULES ---
+
+% Une sphère de inner_core_mat; entourée d'outer_core_mat; entourée d'un reflecteur
+cell 11 0 inner_core_mat  -100
+cell 12 0 outer_core_mat   100 -200
+cell 13 0 reflector_mat    200 -300
+cell 14 0 outside       300
+
+
+% Définition de la source
+set pop 1000 100 10 % milieu critique, calcul de keff (on utilise set pop) 
+% 10000 neutrons par cycle, 200 cycles actifs, 20 cycles inactifs
+
+% -----------------------------------------------------------------------------
+
+% Source definition
+% src NAME [ PART ]
+%          [ sw WGT ]
+%          [ sc CELL ]
+%          [ sm MAT ]
+%          [ sp X Y Z ]
+%          [ sx XMIN XMAX ]
+%          [ sy YMIN YMAX ]
+%          [ sz ZMIN ZMAX ]
+%          [ srad RMIN RMAX ]
+%          [ ss SURF ]
+%          [ sd U V W ]  
+%          [ se E ]
+%          [ sb N INTT E1 WGT1 E2 WGT2 ... ]
+%          [ sr NUC MT ]
+%          [ st TMIN TMIN ]
+%          [ sf FILE TYPE ]
+%          [ si N P1 P2 ... ]
+%          [ sg MAT MODE ]
+% -----------------------------------------------------------------------------
+
+% -----------------------------------------------------------------------------
+% XS ACE format library definition
+%
+% set acelib LIB1 [ LIB2 LIB3 ... ]
+% -----------------------------------------------------------------------------
+
+% Choix de la librairie
+% Calcul statique, on a besoin des sections efficaces micro 
+set acelib "/home/PROGS/SERPENT/xsdata/sss_endfb7u.xsdata"
+
+% -----------------------------------------------------------------------------
+% Detector definition
+% det NAME [ PART ]
+%          [ dr MT MAT ]
+%          [ dv VOL ]
+%          [ dc CELL ]
+%          [ du UNI ]
+%          [ dm MAT ]
+%          [ dl LAT ]
+%          [ dx XMIN XMAX NX ]
+%          [ dy YMIN YMAX NY ]
+%          [ dz ZMIN ZMAX NZ ]
+%          [ dn TYPE MIN1 MAX1 N1 MIN2 MAX2 N2 MIN3 MAX3 N3 ]
+%          [ dh TYPE X0 Y0 PITCH N1 N2 ZMIN ZMAX NZ ]
+%          [ dumsh UNI NC CELL0 BIN0 CELL1 BIN1 ... ]
+%          [ de EGRID ]
+%          [ di TBIN ]
+%          [ ds SURF DIR ]
+%          [ dir COSX COSY COSZ ]
+%          [ dtl SURF ]
+%          [ df FILE FRACTION ]
+%          [ dt TYPE PARAM ]
+%          [ dhis OPT ]
+%          [ dfl FLAG OPT ]
+%          [ da MAT FLX ]
+%          [ dfet TYPE PARAMS ]
+% -----------------------------------------------------------------------------
+
+% det detector_1 n dc 100 de e_bin_1
+% ene e_bin_1 3 1000 1e-9 20
+
+% -----------------------------------------------------------------------------
+% Plotting geometry
+% plot <or> <nx> <ny> [<p> <min1> <max1> <min2> <max2>]
+% -----------------------------------------------------------------------------
+
+%plot 1 1200 1200 0 -500 500 -500 500
+%plot 2 1200 1200 0 -500 500 -500 500
+%plot 3 1200 1200 0 -500 500 -500 500
+
+% -----------------------------------------------------------------------------
+% Plotting Cross Sections
+% plot <or> <nx> <ny> [<p> <min1> <max1> <min2> <max2>]
+% -----------------------------------------------------------------------------
+
+% set xsplot 1000 1e-9 20 
+
+% -----------------------------------------------------------------------------
+% Reaction rate mesh plotter 
+% permet de localiser les réactions de fissions dans la géometrie
+% -----------------------------------------------------------------------------
+%mesh 1 1000 1000
+%mesh 3 1000 1000
+% 
