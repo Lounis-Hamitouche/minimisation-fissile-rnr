@@ -1,5 +1,4 @@
 env_procom/
-*.csv
 01_serpent_inputs/
 02_serpent_outputs/
 .venv/
