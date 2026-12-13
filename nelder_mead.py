@@ -66,6 +66,7 @@ def nelder_mead(
     evaluations = dimension + 1
     iteration = 0
     convergence = False
+    raison_arret = None
 
     while iteration < max_iterations:
 
@@ -86,10 +87,12 @@ def nelder_mead(
 
         if ecart_x < xatol and ecart_f < fatol:
             convergence = True
+            raison_arret = "Convergence atteinte."
             break
 
         # Vérification du budget
         if evaluations >= max_evaluations:
+            raison_arret = "Limite d'évaluations atteinte."
             break
 
         # Centroïde des meilleurs points
@@ -111,6 +114,7 @@ def nelder_mead(
             if evaluations >= max_evaluations:
                 simplexe[-1] = point_reflechi
                 valeurs[-1] = valeur_reflechie
+                raison_arret = "Limite d'évaluations atteinte après réflexion."
                 break
 
             # Expansion
@@ -141,6 +145,7 @@ def nelder_mead(
 
             # Il faut une évaluation supplémentaire
             if evaluations >= max_evaluations:
+                raison_arret = "Limite d'évaluations atteinte avant contraction."
                 break
 
             if valeur_reflechie < pire_valeur:
@@ -183,6 +188,11 @@ def nelder_mead(
                 evaluations_restantes = max_evaluations - evaluations
 
                 if evaluations_restantes < dimension:
+                    raison_arret = (
+                        "Budget insuffisant pour effectuer une réduction complète "
+                        f"du simplexe : {evaluations_restantes} évaluations restantes "
+                        f"pour {dimension} nécessaires."
+                    )
                     break
 
                 meilleur = simplexe[0]
@@ -220,12 +230,9 @@ def nelder_mead(
         "nfev": evaluations,
         "success": convergence,
         "message": (
-            "Convergence atteinte."
-            if convergence
-            else (
-                "Limite d'évaluations atteinte."
-                if evaluations >= max_evaluations
-                else "Limite d'itérations atteinte."
-            )
+            raison_arret
+            if raison_arret is not None
+            else "Limite d'itérations atteinte."
         ),
+        
     }
