@@ -5,6 +5,7 @@ import re
 import sys
 
 
+
 # ============================================================
 # 1. CONFIGURATION
 # ============================================================
@@ -49,9 +50,18 @@ VARIABLES = {
 # 3. CONSTRUCTION DES 15 PARAMETRES DU TEMPLATE
 # ============================================================
 
-def construire_parametres():
+def construire_parametres(variables_independantes=None):
+    """
+    Construit les 15 paramètres du template SERPENT.
+
+    Si un dictionnaire est fourni, ses 11 variables remplacent
+    les valeurs nominales. Sinon, les valeurs nominales sont utilisées.
+    """
 
     p = VARIABLES.copy()
+
+    if variables_independantes is not None:
+        p.update(variables_independantes)
 
     # Oxygène fixé
     p["o_tot_inner_fuel_13"] = 2.0
@@ -126,7 +136,7 @@ def verifier_parametres(p):
 # 5. PREPARATION DU FICHIER D'ENTREE
 # ============================================================
 
-def preparer_entree():
+def preparer_entree(variables_independantes=None):
 
     if not FICHIER_TEMPLATE.exists():
         raise FileNotFoundError(
@@ -136,7 +146,7 @@ def preparer_entree():
     DOSSIER_OUTPUT.mkdir(exist_ok=True)
 
     # Construction des 15 paramètres
-    parametres = construire_parametres()
+    parametres = construire_parametres(variables_independantes)
 
     # Validation
     verifier_parametres(parametres)
