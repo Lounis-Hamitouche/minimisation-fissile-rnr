@@ -114,19 +114,19 @@ mat reflector_mat 8.5e-02 rgb 20 50 220
     42000.09c  0.01500  % Molybdène (Mo)
     25055.09c  0.00500  % Manganèse (Mn-55)
 
-% ---------- SURFACES ----------------
-% Délimitation radiale (Vue de dessus)
+% ---------- SURFACES ---------------
+% Délimitation radiale
+
 surf 100 hexxc 0 0 328.92
 surf 200 cyl  0 0 241.3
 surf 300 cyl  0 0 183.42
 
-% Délimitation axiale (Plans de coupe Z de bas en haut)
 surf 400 pz -155.58  % Bas absolu
-surf 401 pz  -65.67  % Fin plenum inférieur
-surf 402 pz  -35.50  % Fin réflecteur inférieur
-surf 403 pz   65.06  % Fin cœur actif (combustible)
-surf 404 pz   75.11  % Fin plenum supérieur
-surf 405 pz  155.58  % Haut absolu
+surf 401 pz -65.67  % Fin plenum inférieur
+surf 402 pz -35.5  % Fin réflecteur inférieur
+surf 403 pz 65.06  % Fin cœur actif (combustible)
+surf 404 pz 75.11  % Fin plenum supérieur
+surf 405 pz 155.58  % Haut absolu
 
 % ---------- CELLULES ------------
 % Zone Centrale (Cœur Interne - à l'intérieur du cylindre 300)

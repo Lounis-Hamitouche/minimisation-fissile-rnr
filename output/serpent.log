@@ -26,7 +26,7 @@ A Continuous-energy Monte Carlo Reactor Physics Burnup Calculation Code
 
  - Default data path set to: "/home/PROGS/SERPENT/xsdata/acedata"
 
-Begin calculation on Sun Dec 13 14:54:10 2026
+Begin calculation on Sun Dec 13 15:16:35 2026
 
 Reading input file "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp"...
 
@@ -127,7 +127,7 @@ Checking data and printing output...
 OK.
 
 
-***** Sun Dec 13 14:54:12 2026 (seed = 1797170050)
+***** Sun Dec 13 15:16:37 2026 (seed = 1797171395)
 Warning message from function ProcessNuclides:
 
 Minimum photon cross section energy 1.000000E+37 MeV is
@@ -136,7 +136,7 @@ The energy grid minimum is set to 1.000000E+37 MeV.
 Possible changes in energy cutoff cards (warned if any).
 
 
-***** Sun Dec 13 14:54:12 2026 (seed = 1797170050)
+***** Sun Dec 13 15:16:37 2026 (seed = 1797171395)
 Warning message from function ProcessNuclides:
 
 Photon energy cutoff 1.000000E-03 MeV is changed to 1.000000E+37.
@@ -284,15 +284,15 @@ Sampling initial source...
 OK.
 
 Inactive cycle   1 /  10: k-eff = 1.00000
-Inactive cycle   2 /  10: k-eff = 1.01730
-Inactive cycle   3 /  10: k-eff = 1.05952
-Inactive cycle   4 /  10: k-eff = 1.06768
-Inactive cycle   5 /  10: k-eff = 1.05454
-Inactive cycle   6 /  10: k-eff = 1.05222
-Inactive cycle   7 /  10: k-eff = 1.07863
-Inactive cycle   8 /  10: k-eff = 1.06084
-Inactive cycle   9 /  10: k-eff = 1.07728
-Inactive cycle  10 /  10: k-eff = 1.06802
+Inactive cycle   2 /  10: k-eff = 1.00160
+Inactive cycle   3 /  10: k-eff = 1.02263
+Inactive cycle   4 /  10: k-eff = 1.02038
+Inactive cycle   5 /  10: k-eff = 1.06018
+Inactive cycle   6 /  10: k-eff = 1.04767
+Inactive cycle   7 /  10: k-eff = 1.05940
+Inactive cycle   8 /  10: k-eff = 1.04754
+Inactive cycle   9 /  10: k-eff = 1.06147
+Inactive cycle  10 /  10: k-eff = 1.08769
 
 ----- Begin active cycles -----
 
@@ -302,35 +302,16 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle    1 / 20  Source neutrons :  9736
+Active cycle    1 / 20  Source neutrons :  9822
 
 Running time :                  0:00:15
 Estimated running time :        -:--:--
 Estimated running time left :   -:--:--
 
-Estimated relative CPU usage :    99.9%
+Estimated relative CPU usage :    99.6%
 
-k-eff (analog)    = 1.03982 +/- 0.00000  [1.03982  1.03982]
-k-eff (implicit)  = 1.06397 +/- 0.00000  [1.06397  1.06397]
-
-(O4) 
-------------------------------------------------------------
-------------------------------------------------------------
-
-Serpent 2.1.29 -- Static criticality source simulation
-
-Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
-
-Active cycle    2 / 20  Source neutrons : 10287
-
-Running time :                  0:00:16
-Estimated running time :        0:00:40
-Estimated running time left :   0:00:23
-
-Estimated relative CPU usage :    99.9%
-
-k-eff (analog)    = 1.05474 +/- 0.01492  [1.02550  1.08399]
-k-eff (implicit)  = 1.06428 +/- 0.00031  [1.06368  1.06488]
+k-eff (analog)    = 1.06833 +/- 0.00000  [1.06833  1.06833]
+k-eff (implicit)  = 1.06769 +/- 0.00000  [1.06769  1.06769]
 
 (O4) 
 ------------------------------------------------------------
@@ -340,35 +321,35 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle    3 / 20  Source neutrons : 10136
+Active cycle    2 / 20  Source neutrons : 10165
+
+Running time :                  0:00:17
+Estimated running time :        0:00:42
+Estimated running time left :   0:00:24
+
+Estimated relative CPU usage :    99.7%
+
+k-eff (analog)    = 1.07714 +/- 0.00881  [1.05987  1.09442]
+k-eff (implicit)  = 1.06550 +/- 0.00219  [1.06120  1.06980]
+
+(O4) 
+------------------------------------------------------------
+------------------------------------------------------------
+
+Serpent 2.1.29 -- Static criticality source simulation
+
+Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
+
+Active cycle    3 / 20  Source neutrons :  9733
 
 Running time :                  0:00:18
-Estimated running time :        0:00:40
-Estimated running time left :   0:00:22
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:23
 
-Estimated relative CPU usage :    99.9%
+Estimated relative CPU usage :    99.6%
 
-k-eff (analog)    = 1.06456 +/- 0.01307  [1.03896  1.09017]
-k-eff (implicit)  = 1.06033 +/- 0.00395  [1.05258  1.06808]
-
-(O4) 
-------------------------------------------------------------
-------------------------------------------------------------
-
-Serpent 2.1.29 -- Static criticality source simulation
-
-Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
-
-Active cycle    4 / 20  Source neutrons :  9596
-
-Running time :                  0:00:19
-Estimated running time :        0:00:39
-Estimated running time left :   0:00:20
-
-Estimated relative CPU usage :    99.9%
-
-k-eff (analog)    = 1.05853 +/- 0.01104  [1.03689  1.08016]
-k-eff (implicit)  = 1.06247 +/- 0.00352  [1.05557  1.06937]
+k-eff (analog)    = 1.07041 +/- 0.00843  [1.05388  1.08695]
+k-eff (implicit)  = 1.06680 +/- 0.00182  [1.06324  1.07037]
 
 (O4) 
 ------------------------------------------------------------
@@ -378,16 +359,16 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle    5 / 20  Source neutrons : 10065
+Active cycle    4 / 20  Source neutrons : 10010
 
 Running time :                  0:00:20
-Estimated running time :        0:00:39
-Estimated running time left :   0:00:19
+Estimated running time :        0:00:42
+Estimated running time left :   0:00:21
 
-Estimated relative CPU usage :    99.9%
+Estimated relative CPU usage :    99.7%
 
-k-eff (analog)    = 1.05625 +/- 0.00885  [1.03892  1.07359]
-k-eff (implicit)  = 1.06498 +/- 0.00371  [1.05771  1.07226]
+k-eff (analog)    = 1.06731 +/- 0.00672  [1.05414  1.08049]
+k-eff (implicit)  = 1.06537 +/- 0.00192  [1.06160  1.06915]
 
 (O4) 
 ------------------------------------------------------------
@@ -397,35 +378,16 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle    6 / 20  Source neutrons : 10173
+Active cycle    5 / 20  Source neutrons : 10190
 
 Running time :                  0:00:21
-Estimated running time :        0:00:39
-Estimated running time left :   0:00:17
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:20
 
-Estimated relative CPU usage :    99.9%
+Estimated relative CPU usage :    99.0%
 
-k-eff (analog)    = 1.05776 +/- 0.00738  [1.04330  1.07222]
-k-eff (implicit)  = 1.06439 +/- 0.00309  [1.05833  1.07044]
-
-(O4) 
-------------------------------------------------------------
-------------------------------------------------------------
-
-Serpent 2.1.29 -- Static criticality source simulation
-
-Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
-
-Active cycle    7 / 20  Source neutrons : 10020
-
-Running time :                  0:00:23
-Estimated running time :        0:00:39
-Estimated running time left :   0:00:16
-
-Estimated relative CPU usage :    99.9%
-
-k-eff (analog)    = 1.05914 +/- 0.00639  [1.04662  1.07166]
-k-eff (implicit)  = 1.06562 +/- 0.00289  [1.05996  1.07128]
+k-eff (analog)    = 1.06948 +/- 0.00564  [1.05843  1.08052]
+k-eff (implicit)  = 1.06523 +/- 0.00150  [1.06230  1.06817]
 
 (O4) 
 ------------------------------------------------------------
@@ -435,16 +397,35 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle    8 / 20  Source neutrons :  9855
+Active cycle    6 / 20  Source neutrons : 10177
+
+Running time :                  0:00:22
+Estimated running time :        0:00:42
+Estimated running time left :   0:00:19
+
+Estimated relative CPU usage :    98.6%
+
+k-eff (analog)    = 1.07410 +/- 0.00652  [1.06131  1.08688]
+k-eff (implicit)  = 1.06588 +/- 0.00138  [1.06317  1.06860]
+
+(O4) 
+------------------------------------------------------------
+------------------------------------------------------------
+
+Serpent 2.1.29 -- Static criticality source simulation
+
+Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
+
+Active cycle    7 / 20  Source neutrons :  9662
 
 Running time :                  0:00:24
-Estimated running time :        0:00:39
-Estimated running time left :   0:00:15
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:17
 
-Estimated relative CPU usage :    99.9%
+Estimated relative CPU usage :    99.6%
 
-k-eff (analog)    = 1.05824 +/- 0.00560  [1.04726  1.06922]
-k-eff (implicit)  = 1.06723 +/- 0.00298  [1.06140  1.07307]
+k-eff (analog)    = 1.07210 +/- 0.00586  [1.06061  1.08359]
+k-eff (implicit)  = 1.06515 +/- 0.00138  [1.06244  1.06786]
 
 (O4) 
 ------------------------------------------------------------
@@ -454,16 +435,54 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle    9 / 20  Source neutrons :  9986
+Active cycle    8 / 20  Source neutrons :  9884
 
 Running time :                  0:00:25
-Estimated running time :        0:00:39
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:16
+
+Estimated relative CPU usage :    99.1%
+
+k-eff (analog)    = 1.06906 +/- 0.00592  [1.05747  1.08066]
+k-eff (implicit)  = 1.06508 +/- 0.00120  [1.06273  1.06743]
+
+(O4) 
+------------------------------------------------------------
+------------------------------------------------------------
+
+Serpent 2.1.29 -- Static criticality source simulation
+
+Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
+
+Active cycle    9 / 20  Source neutrons : 10027
+
+Running time :                  0:00:26
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:14
+
+Estimated relative CPU usage :    99.8%
+
+k-eff (analog)    = 1.06702 +/- 0.00560  [1.05603  1.07800]
+k-eff (implicit)  = 1.06623 +/- 0.00156  [1.06317  1.06928]
+
+(O4) 
+------------------------------------------------------------
+------------------------------------------------------------
+
+Serpent 2.1.29 -- Static criticality source simulation
+
+Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
+
+Active cycle   10 / 20  Source neutrons : 10284
+
+Running time :                  0:00:28
+Estimated running time :        0:00:41
 Estimated running time left :   0:00:13
 
 Estimated relative CPU usage :    99.9%
 
-k-eff (analog)    = 1.05738 +/- 0.00502  [1.04754  1.06721]
-k-eff (implicit)  = 1.06749 +/- 0.00264  [1.06232  1.07266]
+k-eff (analog)    = 1.06836 +/- 0.00519  [1.05819  1.07854]
+k-eff (implicit)  = 1.06744 +/- 0.00184  [1.06382  1.07105]
 
 (O4) 
 ------------------------------------------------------------
@@ -473,54 +492,16 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle   10 / 20  Source neutrons : 10167
-
-Running time :                  0:00:27
-Estimated running time :        0:00:39
-Estimated running time left :   0:00:12
-
-Estimated relative CPU usage :    99.9%
-
-k-eff (analog)    = 1.05844 +/- 0.00461  [1.04940  1.06748]
-k-eff (implicit)  = 1.06642 +/- 0.00259  [1.06135  1.07150]
-
-(O4) 
-------------------------------------------------------------
-------------------------------------------------------------
-
-Serpent 2.1.29 -- Static criticality source simulation
-
-Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
-
-Active cycle   11 / 20  Source neutrons : 10051
-
-Running time :                  0:00:28
-Estimated running time :        0:00:40
-Estimated running time left :   0:00:11
-
-Estimated relative CPU usage :    99.8%
-
-k-eff (analog)    = 1.05980 +/- 0.00439  [1.05120  1.06841]
-k-eff (implicit)  = 1.06778 +/- 0.00271  [1.06247  1.07309]
-
-(O4) 
-------------------------------------------------------------
-------------------------------------------------------------
-
-Serpent 2.1.29 -- Static criticality source simulation
-
-Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
-
-Active cycle   12 / 20  Source neutrons : 10077
+Active cycle   11 / 20  Source neutrons : 10089
 
 Running time :                  0:00:29
-Estimated running time :        0:00:40
-Estimated running time left :   0:00:10
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:12
 
-Estimated relative CPU usage :    99.9%
+Estimated relative CPU usage :    97.7%
 
-k-eff (analog)    = 1.06163 +/- 0.00440  [1.05300  1.07026]
-k-eff (implicit)  = 1.06847 +/- 0.00257  [1.06344  1.07350]
+k-eff (analog)    = 1.07034 +/- 0.00509  [1.06036  1.08032]
+k-eff (implicit)  = 1.06796 +/- 0.00175  [1.06453  1.07139]
 
 (O4) 
 ------------------------------------------------------------
@@ -530,16 +511,16 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle   13 / 20  Source neutrons : 10051
+Active cycle   12 / 20  Source neutrons :  9519
 
 Running time :                  0:00:31
-Estimated running time :        0:00:40
-Estimated running time left :   0:00:09
+Estimated running time :        0:00:42
+Estimated running time left :   0:00:10
 
-Estimated relative CPU usage :    99.8%
+Estimated relative CPU usage :    96.6%
 
-k-eff (analog)    = 1.06360 +/- 0.00450  [1.05477  1.07243]
-k-eff (implicit)  = 1.06839 +/- 0.00236  [1.06376  1.07301]
+k-eff (analog)    = 1.06762 +/- 0.00539  [1.05706  1.07818]
+k-eff (implicit)  = 1.06818 +/- 0.00161  [1.06502  1.07134]
 
 (O4) 
 ------------------------------------------------------------
@@ -549,16 +530,16 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle   14 / 20  Source neutrons :  9821
+Active cycle   13 / 20  Source neutrons : 10348
 
 Running time :                  0:00:32
-Estimated running time :        0:00:40
-Estimated running time left :   0:00:07
+Estimated running time :        0:00:42
+Estimated running time left :   0:00:09
 
-Estimated relative CPU usage :    99.9%
+Estimated relative CPU usage :    99.6%
 
-k-eff (analog)    = 1.06390 +/- 0.00418  [1.05571  1.07209]
-k-eff (implicit)  = 1.06906 +/- 0.00229  [1.06458  1.07355]
+k-eff (analog)    = 1.06809 +/- 0.00498  [1.05833  1.07785]
+k-eff (implicit)  = 1.06819 +/- 0.00148  [1.06528  1.07109]
 
 (O4) 
 ------------------------------------------------------------
@@ -568,35 +549,16 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle   15 / 20  Source neutrons : 10286
+Active cycle   14 / 20  Source neutrons :  9957
 
 Running time :                  0:00:33
-Estimated running time :        0:00:40
-Estimated running time left :   0:00:06
-
-Estimated relative CPU usage :    99.8%
-
-k-eff (analog)    = 1.06619 +/- 0.00452  [1.05734  1.07505]
-k-eff (implicit)  = 1.06911 +/- 0.00213  [1.06494  1.07329]
-
-(O4) 
-------------------------------------------------------------
-------------------------------------------------------------
-
-Serpent 2.1.29 -- Static criticality source simulation
-
-Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
-
-Active cycle   16 / 20  Source neutrons :  9697
-
-Running time :                  0:00:34
-Estimated running time :        0:00:39
-Estimated running time left :   0:00:05
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:08
 
 Estimated relative CPU usage :    99.9%
 
-k-eff (analog)    = 1.06612 +/- 0.00423  [1.05784  1.07441]
-k-eff (implicit)  = 1.06883 +/- 0.00201  [1.06488  1.07277]
+k-eff (analog)    = 1.06817 +/- 0.00461  [1.05913  1.07720]
+k-eff (implicit)  = 1.06944 +/- 0.00186  [1.06580  1.07308]
 
 (O4) 
 ------------------------------------------------------------
@@ -606,16 +568,35 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle   17 / 20  Source neutrons : 10138
+Active cycle   15 / 20  Source neutrons : 10128
+
+Running time :                  0:00:35
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:06
+
+Estimated relative CPU usage :    99.9%
+
+k-eff (analog)    = 1.06915 +/- 0.00440  [1.06052  1.07778]
+k-eff (implicit)  = 1.06945 +/- 0.00173  [1.06607  1.07284]
+
+(O4) 
+------------------------------------------------------------
+------------------------------------------------------------
+
+Serpent 2.1.29 -- Static criticality source simulation
+
+Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
+
+Active cycle   16 / 20  Source neutrons :  9852
 
 Running time :                  0:00:36
-Estimated running time :        0:00:39
-Estimated running time left :   0:00:03
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:05
 
 Estimated relative CPU usage :   100.0%
 
-k-eff (analog)    = 1.06692 +/- 0.00405  [1.05898  1.07486]
-k-eff (implicit)  = 1.06877 +/- 0.00189  [1.06506  1.07248]
+k-eff (analog)    = 1.06900 +/- 0.00412  [1.06093  1.07708]
+k-eff (implicit)  = 1.06952 +/- 0.00162  [1.06635  1.07269]
 
 (O4) 
 ------------------------------------------------------------
@@ -625,35 +606,16 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle   18 / 20  Source neutrons :  9940
+Active cycle   17 / 20  Source neutrons : 10100
 
 Running time :                  0:00:37
-Estimated running time :        0:00:39
-Estimated running time left :   0:00:02
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:04
 
-Estimated relative CPU usage :    99.9%
+Estimated relative CPU usage :   100.0%
 
-k-eff (analog)    = 1.06727 +/- 0.00383  [1.05976  1.07479]
-k-eff (implicit)  = 1.06921 +/- 0.00184  [1.06561  1.07282]
-
-(O4) 
-------------------------------------------------------------
-------------------------------------------------------------
-
-Serpent 2.1.29 -- Static criticality source simulation
-
-Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
-
-Active cycle   19 / 20  Source neutrons :  9861
-
-Running time :                  0:00:38
-Estimated running time :        0:00:39
-Estimated running time left :   0:00:01
-
-Estimated relative CPU usage :    99.8%
-
-k-eff (analog)    = 1.06680 +/- 0.00366  [1.05963  1.07397]
-k-eff (implicit)  = 1.06975 +/- 0.00182  [1.06618  1.07332]
+k-eff (analog)    = 1.06950 +/- 0.00390  [1.06185  1.07715]
+k-eff (implicit)  = 1.06972 +/- 0.00153  [1.06671  1.07272]
 
 (O4) 
 ------------------------------------------------------------
@@ -663,19 +625,57 @@ Serpent 2.1.29 -- Static criticality source simulation
 
 Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
 
-Active cycle   20 / 20  Source neutrons :  9993
+Active cycle   18 / 20  Source neutrons :  9893
 
 Running time :                  0:00:39
-Estimated running time :        0:00:39
-Estimated running time left :   0:00:00
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:02
+
+Estimated relative CPU usage :   100.0%
+
+k-eff (analog)    = 1.06930 +/- 0.00368  [1.06208  1.07653]
+k-eff (implicit)  = 1.07028 +/- 0.00155  [1.06724  1.07332]
+
+(O4) 
+------------------------------------------------------------
+------------------------------------------------------------
+
+Serpent 2.1.29 -- Static criticality source simulation
+
+Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
+
+Active cycle   19 / 20  Source neutrons : 10081
+
+Running time :                  0:00:40
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:01
 
 Estimated relative CPU usage :    99.9%
 
-k-eff (analog)    = 1.06634 +/- 0.00350  [1.05948  1.07320]
-k-eff (implicit)  = 1.07053 +/- 0.00189  [1.06682  1.07424]
+k-eff (analog)    = 1.06958 +/- 0.00350  [1.06273  1.07644]
+k-eff (implicit)  = 1.07039 +/- 0.00147  [1.06751  1.07327]
+
+(O4) 
+------------------------------------------------------------
+------------------------------------------------------------
+
+Serpent 2.1.29 -- Static criticality source simulation
+
+Input file: "/home/user/Hamitouche/minimisation-fissile-rnr/output/01_code_lounis.inp" 
+
+Active cycle   20 / 20  Source neutrons :  9981
+
+Running time :                  0:00:41
+Estimated running time :        0:00:41
+Estimated running time left :   0:00:00
+
+Estimated relative CPU usage :   100.0%
+
+k-eff (analog)    = 1.06973 +/- 0.00332  [1.06322  1.07624]
+k-eff (implicit)  = 1.07008 +/- 0.00143  [1.06728  1.07288]
 
 (O4) 
 ------------------------------------------------------------
 
-Transport cycle completed in 36.3 seconds.
+Transport cycle completed in 39.3 seconds.
 
