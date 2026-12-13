@@ -1,0 +1,178 @@
+
+% ----------- MATERIAUX ------------
+% Sodium liquide (densité ~0.82 g/cm3 à 400-500°C)
+mat Na_mat -0.82
+    11023.09c 1.0
+
+% Acier ODS pour les gaines (densité ~7.9 g/cm3)
+mat ODS_mat -7.9
+    26000.09c 0.85
+    24000.09c 0.15
+
+
+% Acier EM10 pour les structures (densité ~7.9 g/cm3)
+mat EM10_mat -7.9
+    26000.09c 0.90
+    24000.09c 0.10
+
+% Helium
+mat He_mat -0.00016
+    2004.09c 1.0
+    
+% Réflecteur axial
+mix axial_ref_mat
+    Na_mat   0.2774
+    ODS_mat  0.1185
+    EM10_mat 0.5150
+    He_mat   0.0891
+
+% Gas plenum (proportions identiques pour upper et lower)
+mix plenum_mat
+    Na_mat   0.2774
+    ODS_mat  0.1185
+    EM10_mat 0.0814
+    He_mat   0.5227
+
+% Mélange pour le cœur interne homogénéisé
+mix inner_core_mat
+    inner_fuel_mat  0.4563
+    Na_mat          0.2774
+    ODS_mat         0.1185
+    EM10_mat        0.0814
+    He_mat          0.0664
+
+% Mélange pour le cœur externe homogénéisé
+mix outer_core_mat
+    outer_fuel_mat  0.4563
+    Na_mat          0.2774
+    ODS_mat         0.1185
+    EM10_mat        0.0814
+    He_mat          0.0664
+
+
+% Mélange pour le combustible du coeur interne
+mix inner_fuel_mat
+    o_mat_inner      2 % valeur init 2
+    u_mat_inner      0.837116 % valeur init 8.37116e-01
+    pu_am_mat_inner  0.162884 % valeur init 1.62884e-01
+    
+% Compositions isotopiques des éléments du combustible du coeur interne
+mat o_mat_inner 6.75145e-02
+    8016.09c   1 % O
+
+mat u_mat_inner 6.75145e-02
+    92234.09c  9.01809e-05 % 234U
+    92235.09c  1.58719e-03 % 235U
+    92236.09c  2.59724e-04 % 236U
+    92238.09c  9.98063e-01 % 238U
+
+mat pu_am_mat_inner 6.75145e-02
+    94238.09c  2.43540e-02 % 238Pu
+    94239.09c  5.27580e-01 % 239Pu
+    94240.09c  2.82981e-01 % 240Pu     
+    94241.09c  5.73185e-02 % 241Pu
+    94242.09c  8.89200e-02 % 242Pu 
+    95241.09c  1.01958e-02 % 241Am
+    95242.09c  4.28810e-06 % 242gAm
+    95342.09c  3.87824e-04 % 242mAm
+    95243.09c  8.25901e-03 % 243Am
+
+% Mélange pour le combustible du coeur externe
+mix outer_fuel_mat
+    o_mat_outer        2 % valeur init 2
+    u_mat_outer        0.819945 % valeur init 8.19945e-01
+    pu_am_mat_outer    0.180055 % valeur init 1.80055e-01
+
+
+% Compositions isotopiques des éléments du combustible du coeur externe
+mat o_mat_outer 6.76348e-02
+    8016.09c  1 % O
+
+mat u_mat_outer 6.76348e-02
+    92234.09c  1.08199e-04 % 234U
+    92235.09c  1.64465e-03 % 235U
+    92236.09c  2.44322e-04 % 236U
+    92238.09c  9.98003e-01 % 238U
+
+mat pu_am_mat_outer 6.76348e-02
+    94238.09c  2.60690e-02 % 238Pu
+    94239.09c  5.07116e-01 % 239Pu
+    94240.09c  2.92976e-01 % 240Pu
+    94241.09c  6.03818e-02 % 241Pu
+    94242.09c  9.39790e-02 % 242Pu
+    95241.09c  1.10479e-02 % 241Am
+    95242.09c  3.85515e-06 % 242gAm
+    95342.09c  3.80032e-04 % 242mAm
+    95243.09c  8.04585e-03 % 243Am
+
+% EXEMPLE de structure pour le Réflecteur Radial (valeurs FICTIVES à remplacer)
+mat reflector_mat 8.5e-02 rgb 20 50 220
+    11023.09c  0.15000  % Sodium (Na-23)
+    26000.09c  0.70000  % Fer (Fe)
+    24000.09c  0.12000  % Chrome (Cr)
+    28000.09c  0.01000  % Nickel (Ni)
+    42000.09c  0.01500  % Molybdène (Mo)
+    25055.09c  0.00500  % Manganèse (Mn-55)
+
+% ---------- SURFACES ----------------
+% Délimitation radiale (Vue de dessus)
+surf 100 hexxc 0 0 328.92
+surf 200 cyl  0 0 241.3
+surf 300 cyl  0 0 183.42
+
+% Délimitation axiale (Plans de coupe Z de bas en haut)
+surf 400 pz -155.58  % Bas absolu
+surf 401 pz  -65.67  % Fin plenum inférieur
+surf 402 pz  -35.50  % Fin réflecteur inférieur
+surf 403 pz   65.06  % Fin cœur actif (combustible)
+surf 404 pz   75.11  % Fin plenum supérieur
+surf 405 pz  155.58  % Haut absolu
+
+% ---------- CELLULES ------------
+% Zone Centrale (Cœur Interne - à l'intérieur du cylindre 300)
+cell 11 0 plenum_mat     -300        400 -401
+cell 12 0 axial_ref_mat  -300        401 -402
+cell 13 0 inner_core_mat -300        402 -403
+cell 14 0 plenum_mat     -300        403 -404
+cell 15 0 axial_ref_mat  -300        404 -405
+
+% Zone Intermédiaire (Cœur Externe - entre les cylindres 300 et 200)
+cell 21 0 plenum_mat      300 -200   400 -401
+cell 22 0 axial_ref_mat   300 -200   401 -402
+cell 23 0 outer_core_mat  300 -200   402 -403
+cell 24 0 plenum_mat      300 -200   403 -404
+cell 25 0 axial_ref_mat   300 -200   404 -405
+
+% Zone Périphérique (Réflecteur Radial - entre le cylindre 200 et l'hexagone 100)
+% Cette zone prend toute la hauteur directement (de 400 à 405) sans empilement
+cell 30 0 reflector_mat   200 -100   400 -405
+
+% Extérieur du réacteur (hors hexagone 100 OU sous le plan 400 OU sur le plan 405)
+cell ext1 0 outside        100  400 -405
+cell ext2 0 outside        -400
+cell ext3 0 outside        405
+
+% ----------- DEFINITION DE LA SOURCE -------------
+set pop 10000 20 10 
+% milieu critique, calcul de keff (on utilise set pop) 
+% 10000 neutrons par cycle, 20 cycles actifs, 10 cycles inactifs
+
+% ------------ CHOIX DE LA LIBRAIRIE --------------
+% Calcul statique, on a besoin des sections efficaces micro 
+set acelib "/home/PROGS/SERPENT/xsdata/sss_endfb7u.xsdata"
+
+% ------------ DETECTEURS ----------------
+% det detector_1 n dc 100 de e_bin_1
+% ene e_bin_1 3 1000 1e-9 20
+
+% ----------- PLOTTING GEOMETRIE -----------------
+%plot 1 1200 1200 0 -500 500 -500 500
+%plot 2 1200 1200 0 -500 500 -500 500
+%plot 3 1200 1200 0 -500 500 -500 500
+
+% ------------ PLOTTING SECTIONS EFFICACES --------------
+% set xsplot 1000 1e-9 20 
+
+% ------------ PLOTTING CARTE DE FLUX -------------------
+% mesh 1 1000 1000
+% mesh 3 1000 1000
