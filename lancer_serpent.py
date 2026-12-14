@@ -3,6 +3,7 @@ import subprocess
 import serpentTools
 import re
 import sys
+import os
 
 
 
@@ -211,11 +212,12 @@ def lancer_calcul(fichier_input):
 
     fichier_log = DOSSIER_OUTPUT / "serpent.log"
 
-    # Éviter de lire un ancien résultat si le nouveau calcul échoue
+    # Supprimer l'ancien résultat avant chaque simulation
     fichier_resultat = DOSSIER_OUTPUT / NOM_RESULTAT
 
     if fichier_resultat.exists():
         fichier_resultat.unlink()
+        print("Ancien résultat supprimé.")
 
     commande = [
         str(SERPENT_EXE),

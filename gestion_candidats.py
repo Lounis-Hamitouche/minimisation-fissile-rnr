@@ -370,6 +370,16 @@ def fonction_objectif_normalisee(u):
     objectif = resultat["objectif_kg_pu_par_mwth"]
 
     keff = resultat["keff"]
+    incertitude_keff = resultat["incertitude_keff"]
+
+    keff_admissible = (
+        KEFF_REFERENCE - TOLERANCE_KEFF
+        <= keff
+        <= KEFF_REFERENCE + TOLERANCE_KEFF  
+    )
+
+    print(f"k_eff             : {keff:.8f} ± {incertitude_keff:.8f}")
+    print(f"k_eff admissible  : {keff_admissible}")
 
     # Écart à la référence
     ecart_keff = abs(keff - KEFF_REFERENCE)

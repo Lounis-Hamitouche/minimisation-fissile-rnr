@@ -53,8 +53,8 @@ mix outer_core_mat
 % Mélange pour le combustible du coeur interne
 mix inner_fuel_mat
     o_mat_inner      2 % valeur init 2
-    u_mat_inner      0.837081909091 % valeur init 8.37116e-01
-    pu_am_mat_inner  0.162918090909 % valeur init 1.62884e-01
+    u_mat_inner      0.837297681512 % valeur init 8.37116e-01
+    pu_am_mat_inner  0.162702318488 % valeur init 1.62884e-01
     
 % Compositions isotopiques des éléments du combustible du coeur interne
 mat o_mat_inner 6.75145e-02
@@ -80,8 +80,8 @@ mat pu_am_mat_inner 6.75145e-02
 % Mélange pour le combustible du coeur externe
 mix outer_fuel_mat
     o_mat_outer        2 % valeur init 2
-    u_mat_outer        0.819910909091 % valeur init 8.19945e-01
-    pu_am_mat_outer    0.180089090909 % valeur init 1.80055e-01
+    u_mat_outer        0.820458904139 % valeur init 8.19945e-01
+    pu_am_mat_outer    0.179541095861 % valeur init 1.80055e-01
 
 
 % Compositions isotopiques des éléments du combustible du coeur externe
@@ -117,16 +117,16 @@ mat reflector_mat 8.5e-02 rgb 20 50 220
 % ---------- SURFACES ---------------
 % Délimitation radiale
 
-surf 100 hexxc 0 0 328.976818182
-surf 200 cyl  0 0 241.413613636
-surf 300 cyl  0 0 183.533613636
+surf 100 hexxc 0 0 329.544662036
+surf 200 cyl  0 0 240.457692739
+surf 300 cyl  0 0 185.16051872
 
-surf 400 pz -155.545909091  % Bas absolu
-surf 401 pz -65.5563636364  % Fin plenum inférieur
-surf 402 pz -34.25  % Fin réflecteur inférieur
-surf 403 pz 65.1736363636  % Fin cœur actif (combustible)
-surf 404 pz 75.2236363636  % Fin plenum supérieur
-surf 405 pz 155.614090909  % Haut absolu
+surf 400 pz -155.230791157  % Bas absolu
+surf 401 pz -65.2350523597  % Fin plenum inférieur
+surf 402 pz -35.3464124574  % Fin réflecteur inférieur
+surf 403 pz 65.4775268436  % Fin cœur actif (combustible)
+surf 404 pz 75.5414298093  % Fin plenum supérieur
+surf 405 pz 155.642657677  % Haut absolu
 
 % ---------- CELLULES ------------
 % Zone Centrale (Cœur Interne - à l'intérieur du cylindre 300)

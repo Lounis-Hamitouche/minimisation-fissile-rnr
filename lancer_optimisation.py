@@ -16,11 +16,8 @@ def main():
     # ============================================================
 
     PAS_INITIAL = 0.005
-
-    MAX_ITERATIONS = 200
-
-    # Premier essai exploratoire uniquement
-    MAX_EVALUATIONS = 20
+    MAX_ITERATIONS = 50
+    MAX_EVALUATIONS = 100
 
     XATOL = 1e-4
     FATOL = 1e-5
